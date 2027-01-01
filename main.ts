@@ -32,4 +32,5 @@ const outDir = envDir === "" ? "/output" : envDir;
 mkdirSync(outDir, { recursive: true });
 const text = posts.join("\n") + "\n";
 writeFileSync(join(outDir, "entry.txt"), text, { encoding: "utf8" });
-console.log(`wrote ${posts.length} posts to entry.txt`);
+// Order is preserved as listed; duplicates were rejected above.
+console.log(`wrote ${posts.length} distinct posts to entry.txt`);
